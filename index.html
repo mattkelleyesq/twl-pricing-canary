@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canary Pricing - TWL test page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  #banner { background: #fff3cd; padding: .75rem 1rem; margin-bottom: 1.5rem; border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: .6rem; text-align: left; }
+  #cookie-consent { position: fixed; bottom: 0; left: 0; right: 0; background: #222; color: #fff; padding: 1rem; }
+</style>
+</head>
+<body>
+<div id="banner"></div>
+<h1>Canary Pricing</h1>
+<p>Controlled test page for TWL pricing-change detection. Not a real product.</p>
+<section id="pricing">
+<table>
+  <thead><tr><th>Plan</th><th>Price</th><th>Seats</th></tr></thead>
+  <tbody>
+    <tr><td>Starter</td><td>$29 / month</td><td>1</td></tr>
+    <tr><td>Team</td><td>$99 / month</td><td>10</td></tr>
+    <tr><td>Business</td><td>$299 / month</td><td>50</td></tr>
+  </tbody>
+</table>
+</section>
+<div id="cookie-consent">We use cookies for testing. <button id="accept">Accept</button></div>
+<script>
+  var messages = ["Spring sale is live", "New: annual billing", "Free onboarding this week", "Limited seats left", "Talk to sales today"];
+  var m = messages[Math.floor(Math.random() * messages.length)];
+  document.getElementById("banner").textContent = m + " (" + new Date().toISOString() + ", id " + Math.random().toString(36).slice(2, 8) + ")";
+  document.getElementById("accept").onclick = function () { document.getElementById("cookie-consent").style.display = "none"; };
+</script>
+</body>
+</html>
